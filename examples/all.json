@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "years": 500,
+  "runs": [
+    [
+      {
+        "start": 0,
+        "config": {
+          "id": "mid",
+          "name": "Temperate zone",
+          "min": -15,
+          "max": 26,
+          "rain": 650,
+          "humidity": 72,
+          "wind": 3,
+          "sun": 65,
+          "ground": "grass",
+          "salt": 0,
+          "seed": 17465,
+          "material": "steel"
+        }
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "config": {
+          "id": "mid",
+          "name": "Temperate zone",
+          "min": -15,
+          "max": 26,
+          "rain": 650,
+          "humidity": 72,
+          "wind": 3,
+          "sun": 65,
+          "ground": "grass",
+          "salt": 0,
+          "seed": 17465,
+          "material": "birch"
+        }
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "config": {
+          "id": "mid",
+          "name": "Temperate zone",
+          "min": -15,
+          "max": 26,
+          "rain": 650,
+          "humidity": 72,
+          "wind": 3,
+          "sun": 65,
+          "ground": "grass",
+          "salt": 0,
+          "seed": 17465,
+          "material": "concrete"
+        }
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "config": {
+          "id": "mid",
+          "name": "Temperate zone",
+          "min": -15,
+          "max": 26,
+          "rain": 650,
+          "humidity": 72,
+          "wind": 3,
+          "sun": 65,
+          "ground": "grass",
+          "salt": 0,
+          "seed": 17465,
+          "material": "brick"
+        }
+      }
+    ]
+  ]
+}

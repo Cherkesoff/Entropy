@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#172019" />
+    <title>Энтропия · Старение материалов</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffcb68' d='M1 6 12 0l11 6-11 6zM1 9l11 6 11-6v3l-11 6-11-6zM1 15l11 6 11-6v3l-11 6-11-6z'/%3E%3C/svg%3E"
+    />
+    <style>
+      /* STYLE */
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="world"
+      aria-label="Образец материала. Вращайте пальцем или мышью. Касание показывает данные в точке."
+    ></canvas>
+    <div id="shade"></div>
+    <div id="interface">
+      <header>
+        <div class="brand">
+          <svg width="37" height="40" viewBox="0 0 40 42" fill="none" aria-hidden="true">
+            <path
+              d="M2 11 20 1l18 10-18 10zM2 17l18 10 18-10v5L20 32 2 22zM2 27l18 10 18-10v4L20 41 2 31z"
+              fill="currentColor"
+            />
+            <path d="M23 1 17 10 23 12 16 21 21 13 14 11z" fill="#20261d" />
+          </svg>
+          <div>Энтропия</div>
+        </div>
+        <button id="sample" class="sample" title="Выбрать материал и образец">
+          <b id="materialName">Керамический кирпич</b><span id="specimen"></span
+          ><i data-icon="chevron-down"></i>
+        </button>
+        <nav>
+          <div class="glass" id="languages" role="group" aria-label="Выбор языка">
+            <button type="button" data-lang="en" lang="en" aria-label="Английский">EN</button>
+            <button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button>
+          </div>
+          <button class="glass" id="newScene" title="Новое" aria-haspopup="dialog">
+            <i data-icon="new"></i><span>Новое</span>
+          </button>
+          <button class="glass" id="climate" title="Настроить климат">
+            <i id="sky" data-icon="sun"></i><strong id="degrees"></strong
+            ><span id="region">Средняя полоса</span><i data-icon="chevron-down"></i>
+          </button>
+          <button class="glass" id="compare" title="Сравнить условия">
+            <i data-icon="compare"></i><span>Сравнить</span>
+          </button>
+          <button class="glass icon" id="sound" title="Включить звуки природы">
+            <i data-icon="muted"></i>
+          </button>
+          <button class="glass icon" id="menu" title="Меню опыта" aria-label="Меню опыта">
+            <i data-icon="menu"></i>
+          </button>
+        </nav>
+      </header>
+      <div id="splits"></div>
+      <aside id="modes" aria-label="Что показать" class="rail glass"></aside>
+      <aside class="rail glass" id="tools">
+        <button id="slice" title="Разрез" data-tip="Разрез"><i data-icon="slice"></i></button>
+        <button id="stats" title="Показатели" data-tip="Показатели"><i data-icon="chart"></i></button>
+        <div class="rule"></div>
+        <button id="reset" title="Вернуть камеру" data-tip="Вернуть камеру"><i data-icon="focus"></i></button>
+        <button id="fullscreen" title="Во весь экран" data-tip="Во весь экран">
+          <i data-icon="expand"></i>
+        </button>
+      </aside>
+      <div id="probe" class="glass" hidden></div>
+      <div id="hud">
+        <div id="status" hidden></div>
+        <button id="breaks" class="glass" title="Сколы и расколы">
+          <i data-icon="damage"></i>Сколы и расколы
+        </button>
+        <div id="motion" class="glass" hidden>
+          <div class="motion-head">
+            <button id="motion-list" title="Выбрать другой разлом">
+              <span id="motion-label"></span><i data-icon="chevron-down"></i></button
+            ><button id="motion-close" class="icon" title="Закрыть повтор"><i data-icon="close"></i></button>
+          </div>
+          <div class="motion-bar">
+            <button id="motion-play" class="icon" title="Повторить падение"><i data-icon="play"></i></button>
+            <input
+              type="range"
+              id="motion-slide"
+              aria-label="Замедленный повтор раскола"
+              min="0"
+              max="600"
+              step="1"
+              value="0"
+            />
+            <output id="motion-time">0 мс</output>
+          </div>
+          <div id="impact-counts" hidden></div>
+        </div>
+        <div id="legend" class="glass" hidden></div>
+        <div id="section" class="glass" hidden>
+          <i data-icon="slice"></i><span>Разрез</span>
+          <div class="options" id="cut-axis"></div>
+          <input
+            type="range"
+            min="2"
+            max="99"
+            step="1"
+            value="50"
+            id="depth"
+            aria-label="Глубина разреза"
+          /><output id="mm"></output>
+          <button class="icon" id="uncut" title="Убрать разрез"><i data-icon="close"></i></button>
+        </div>
+        <div id="timeline" class="glass">
+          <div class="bar">
+            <button id="when" title="Перейти ко времени">
+              <strong id="age">0 лет</strong><span id="calendar">01 июн <b>15:00</b></span>
+            </button>
+            <div id="transport">
+              <button id="backStart" title="В начало"><i data-icon="start"></i></button>
+              <button id="reverse" title="Воспроизвести назад"><i data-icon="reverse"></i></button>
+              <button id="play" title="Запустить" aria-label="Запустить"><i data-icon="play"></i></button>
+              <button id="forward" title="Шаг вперёд"><i data-icon="next"></i></button>
+              <button id="toEnd" title="К концу шкалы"><i data-icon="end"></i></button>
+            </div>
+            <div id="settings">
+              <button id="events" title="События опыта"><i data-icon="events"></i></button>
+              <button id="rate" title="Скорость времени">
+                <i data-icon="speed"></i><span></span><i data-icon="chevron-down"></i>
+              </button>
+              <button id="span" title="Масштаб времени">
+                <i data-icon="ruler"></i><span></span><i data-icon="chevron-down"></i>
+              </button>
+            </div>
+          </div>
+          <div id="track">
+            <div id="ticks"></div>
+            <div id="history"></div>
+            <input type="range" min="0" max="100000" value="0" id="scrub" aria-label="Время опыта" />
+            <div id="labels"></div>
+            <div id="float" hidden></div>
+          </div>
+        </div>
+      </div>
+      <div id="popover" class="glass" hidden></div>
+      <aside id="panel" class="glass" hidden>
+        <div class="heading">
+          <h2></h2>
+          <button class="icon" id="close" title="Закрыть"><i data-icon="close"></i></button>
+        </div>
+        <div id="content"></div>
+      </aside>
+      <div role="status" id="message" hidden></div>
+    </div>
+    <dialog id="newExperience" class="glass" aria-labelledby="newTitle" aria-describedby="newDescription">
+      <h2 id="newTitle">Новый опыт</h2>
+      <p id="newDescription">Выберите материал, чтобы заменить текущий опыт. Начнём с нулевого года в средней полосе.</p>
+      <div id="newMaterials"></div>
+      <div class="new-actions">
+        <button id="savePrevious"><i data-icon="save"></i>Сохранить текущий опыт</button>
+        <button id="cancelNew" class="secondary">Отмена</button>
+      </div>
+    </dialog>
+    <div id="boot" lang="en"><b>Entropy</b><span>Simulating a year of weather…</span></div>
+    <input type="file" id="file" hidden accept=".json,application/json" />
+    <template id="licenses">/* LICENSES */</template>
+    <script>
+      /* CODE */
+    </script>
+  </body>
+</html>

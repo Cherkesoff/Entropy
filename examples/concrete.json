@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "years": 500,
+  "runs": [
+    [
+      {
+        "start": 0,
+        "config": {
+          "id": "mid",
+          "name": "Temperate zone",
+          "min": -15,
+          "max": 26,
+          "rain": 650,
+          "humidity": 72,
+          "wind": 3,
+          "sun": 65,
+          "ground": "grass",
+          "salt": 0,
+          "seed": 17465,
+          "material": "concrete"
+        }
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "config": {
+          "id": "sahara",
+          "name": "Sahara",
+          "min": 9,
+          "max": 45,
+          "rain": 30,
+          "humidity": 20,
+          "wind": 6,
+          "sun": 96,
+          "ground": "sand",
+          "salt": 0,
+          "seed": 17465,
+          "material": "concrete"
+        }
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "config": {
+          "id": "coast",
+          "name": "Coast",
+          "min": -1,
+          "max": 24,
+          "rain": 950,
+          "humidity": 81,
+          "wind": 7,
+          "sun": 68,
+          "ground": "sand",
+          "salt": 55,
+          "seed": 17465,
+          "material": "concrete"
+        }
+      }
+    ],
+    [
+      {
+        "start": 0,
+        "config": {
+          "id": "arctic",
+          "name": "Arctic",
+          "min": -37,
+          "max": 5,
+          "rain": 210,
+          "humidity": 79,
+          "wind": 7,
+          "sun": 45,
+          "ground": "stone",
+          "salt": 0,
+          "seed": 17465,
+          "material": "concrete"
+        }
+      }
+    ]
+  ]
+}
